@@ -5,6 +5,54 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Forum Posts</h1>
 </div>
+
+
+<div class="card mt-3 mb-3" id="create-post">
+    <div class="card-header d-flex justify-content-between align-items-center"
+        data-bs-toggle="collapse"
+        data-bs-target="#create-post-card-body"
+        style="cursor:pointer;">
+
+        <span>Create New Post</span>
+
+        <button class="btn btn-sm btn-link"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#create-post-card-body">
+            Show / Hide
+        </button>
+    </div>
+
+    <div id="create-post-card-body" class="collapse show">
+        <div class="card-body">
+            <form action="#">
+                <div class="form-group">
+                    <label for="id">User ID:</label>
+                    <input type="number" min="1" step="1" class="form-control" placeholder="Enter ID" id="id"/>
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="id">Title:</label>
+                    <input type="text" class="form-control" placeholder="Enter title" id="title"/>
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="id">Comment:</label>
+                    <textarea class="form-control" rows="3" placeholder="Write a comment.." id="comment"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-2">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@for (int i = 1; i <= 10; i++)
+{
+    <div class="card mt-3">
+        <div class="card-header">Title @i</div>
+        <div class="card-body">Body of text @i</div>
+    </div>
+}
