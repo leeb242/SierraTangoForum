@@ -1,5 +1,6 @@
 ﻿@page
 @model IndexModel
+@using SierraTangoForum.Components;
 @{
     ViewData["Title"] = "Home page";
 }
@@ -61,11 +62,11 @@
 }
 else
 {
-    @foreach (string post in Model.Posts)
+    @foreach (Post post in Model.Posts)
     {
         <div class="card mt-3">
-            <div class="card-header">There's been some posts!</div>
-            <div class="card-body">@post</div>
+            <div class="card-header">#@post.Id - @post.Title (User @post.UserId)</div>
+            <div class="card-body">@post.Body</div>
         </div>
     }
 }
