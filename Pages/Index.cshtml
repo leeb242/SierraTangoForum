@@ -1,6 +1,11 @@
-﻿@page
+﻿@using SierraTangoForum.Components;
+
+
+@page
 @model IndexModel
-@using SierraTangoForum.Components;
+
+
+
 @{
     ViewData["Title"] = "Home page";
 }
@@ -28,20 +33,25 @@
 
     <div id="create-post-card-body" class="collapse show">
         <div class="card-body">
-            <form action="#">
+            <form method="post">
                 <div class="form-group">
-                    <label for="id">User ID:</label>
-                    <input type="number" min="1" step="1" class="form-control" placeholder="Enter ID" id="id"/>
+                    <label for="id">ID:</label>
+                    <input asp-for="NewPost.Id" type="text" class="form-control" value="@(Model.Posts.Count + 1)" readonly/>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-id">User ID:</label>
+                    <input asp-for="NewPost.UserId" type="number" min="1" step="1" class="form-control" placeholder="Enter ID" id="user-id"/>
                 </div>
 
                 <div class="form-group mt-2">
-                    <label for="id">Title:</label>
-                    <input type="text" class="form-control" placeholder="Enter title" id="title"/>
+                    <label for="title">Title:</label>
+                    <input asp-for="NewPost.Title" type="text" class="form-control" placeholder="Enter title" id="title"/>
                 </div>
 
                 <div class="form-group mt-2">
-                    <label for="id">Comment:</label>
-                    <textarea class="form-control" rows="3" placeholder="Write a comment.." id="comment"></textarea>
+                    <label for="comment">Comment:</label>
+                    <textarea asp-for="NewPost.Body" class="form-control" rows="3" placeholder="Write a comment.." id="comment"></textarea>
                 </div>
 
                 <button type="submit" class="btn btn-primary mt-2">Submit</button>
@@ -50,23 +60,22 @@
     </div>
 </div>
 
-@if (Model.Posts.Count == 0)
+@if (Model.Posts.Count > 0)
 {
-    @for (int i = 1; i <= 10; i++)
+    @foreach (Post post in Model.Posts)
     {
         <div class="card mt-3">
-            <div class="card-header">Title @i</div>
-            <div class="card-body">Body of text @i</div>
+            <div class="card-header d-flex">
+                <span>#@post.Id - @post.Title</span>
+                <span class="ms-auto">(User @post.UserId)</span>
+            </div>
+            <div class="card-body">@post.Body</div>
         </div>
     }
 }
 else
 {
-    @foreach (Post post in Model.Posts)
-    {
-        <div class="card mt-3">
-            <div class="card-header">#@post.Id - @post.Title (User @post.UserId)</div>
-            <div class="card-body">@post.Body</div>
-        </div>
-    }
+    <div class="card mt-3">
+        <div class="card-body text-center py-4">Nothing to show</div>
+    </div>
 }
