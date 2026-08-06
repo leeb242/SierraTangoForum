@@ -3,15 +3,15 @@
 
 public class Post
 {
-    // Properties
-    public int Id { get; set; }
-    public int UserId { get; set; }
+	// Public properties
+	public string Body { get; set; }
+	public int Id { get; set; }
     public string Title { get; set; }
-    public string Body { get; set; }
+	public int UserId { get; set; }
 
 
-    // Constructors
-    public Post()
+	// Constructors
+	public Post()
     {
         // Included to satisfy the property binding for "NewPost"
     }

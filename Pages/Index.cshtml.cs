@@ -10,13 +10,15 @@ namespace SierraTangoForum.Pages;
 
 public class IndexModel : PageModel
 {
-    // Properties
-    private PostAPI Api = new PostAPI();
-    [BindProperty]
-    public Post NewPost { get; set; }
-    public List<Post> Posts { get; private set; }
+    // Private properties
     private readonly ILogger<IndexModel> _logger;
+    private PostAPI Api = new PostAPI();
 
+
+    // Public properties
+    [BindProperty] public Post NewPost { get; set; }
+    public List<Post> Posts { get; private set; }
+    
 
     // Constructors
     public IndexModel(ILogger<IndexModel> logger)
@@ -25,17 +27,17 @@ public class IndexModel : PageModel
     }
 
 
-    // Methods
+    // Public methods
     public async Task OnGetAsync()
     {
-        Posts = await Api.Get() ?? new();
+        Posts = await Api.GetAsync() ?? new();
     }
 
     public async Task OnPostAsync()
     {
-        Posts = await Api.Get() ?? new();
+        Posts = await Api.GetAsync() ?? new();
 
-        if (await Api.Put(NewPost) is not null)
+        if (await Api.PutAsync(NewPost) is not null)
         {
             Posts.Insert(0, NewPost);
         }

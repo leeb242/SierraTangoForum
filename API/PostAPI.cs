@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.Hosting;
 using SierraTangoForum.Components;
+using System.Linq;
 using System.Text;
 using System.Text.Json;
-using System.Linq;
 
 
 namespace SierraTangoForum.API;
@@ -10,7 +10,7 @@ namespace SierraTangoForum.API;
 
 public class PostAPI
 {
-    // Properties
+    // Private properties
     private readonly HttpClient httpClient;
 
 
@@ -21,26 +21,28 @@ public class PostAPI
     }
 
 
-    // Methods
-    public async Task<List<Post>>Get()
+    // Public methods
+    public async Task<List<Post>>GetAsync()
     {
-        List<Post> output = new();
         HttpResponseMessage httpResponse = await httpClient.GetAsync("https://jsonplaceholder.typicode.com/posts");
-
-
         httpResponse.EnsureSuccessStatusCode();
-        output = JsonSerializer.Deserialize<List<Post>>(
+
+        List<Post> output = JsonSerializer.Deserialize<List<Post>>(
             await httpResponse.Content.ReadAsStringAsync(),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-        );
+        ) ?? new List<Post>();
+
 
         return output.OrderByDescending(o => o.Id).ToList();
     }
 
-    public async Task<Post?> Put(Post post)
+    public async Task<Post?> PutAsync(Post post)
     {
         HttpResponseMessage httpResponse = await httpClient.PostAsJsonAsync("https://jsonplaceholder.typicode.com/posts", post);
         httpResponse.EnsureSuccessStatusCode();
-        return await httpResponse.Content.ReadFromJsonAsync<Post>();
+        Post? output = await httpResponse.Content.ReadFromJsonAsync<Post>();
+
+
+        return output;
     }
 }
