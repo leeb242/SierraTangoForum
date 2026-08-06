@@ -26,13 +26,13 @@ A lightweight .NET 8 Razor Pages application built to demonstrate GET and POST m
 
 ### Local Setup
 
-Clone the repository and run the below command within your preferred CLI (Git Bash recommended):
+Clone the repository by running the below bash command within your preferred Git client or CLI:
 
 ```
 git clone https://www.github.com/leeb242/SierraTangoForum
 ```
 
-Open the solution in Visual Studio or navigate to the project folder and run the below commands within the CLI:
+Next, open the solution within Visual Studio or navigate to the project folder in the File Explorer and run the below commands in the CLI:
 
 ```
 dotnet restore
